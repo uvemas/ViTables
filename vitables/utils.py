@@ -627,15 +627,9 @@ def getFinalName(nodename, sibling, pattern, info):
 
 def getLicense():
     """The ``ViTables`` license in Rich Text format."""
-    # From: http://stackoverflow.com/a/20885799/548792
-    import pkg_resources
+    from importlib.resources import files
 
-    resource_package = __name__
-    resource_path = 'LICENSE.html'
-    license_text = pkg_resources.resource_string(
-        resource_package, resource_path)
-
-    return license_text.decode('UTF-8')
+    return files('vitables').joinpath('LICENSE.html').read_text('UTF-8')
 
 
 def isDataSourceReadable(leaf):
